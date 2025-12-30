@@ -2,9 +2,31 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta http-equiv="content-security-policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https:; font-src 'self'; base-uri 'self'; manifest-src 'self'; connect-src 'self' blob: https: wss:; img-src 'self' data: blob: https:; media-src 'self' https:">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Blobbi Bloom - A relaxing match-3 puzzle game with cute Blobbi characters. Complete levels, earn stars, and compete on leaderboards." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Blobbi Bloom - Relaxing Match-3 Puzzle Game" />
+    <meta property="og:description" content="Match colorful Blobbis in this calming puzzle game. Complete levels, earn stars, and compete on leaderboards with Nostr integration." />
+    <meta property="og:image" content="/blobbi-og-image.svg" />
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#FF8FAB" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Blobbi Bloom" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/blobbi-icon.svg" />
+    <link rel="apple-touch-icon" href="/blobbi-icon-192.svg" />
+
+    <!-- Manifest -->
     <link rel="manifest" href="/manifest.webmanifest">
+
+    <title>Blobbi Bloom</title>
   </head>
   <body>
     <div id="root"></div>

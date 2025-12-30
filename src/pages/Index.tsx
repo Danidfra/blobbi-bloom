@@ -1,24 +1,17 @@
 import { useSeoMeta } from '@unhead/react';
-
-// FIXME: Update this page (the content is just a fallback if you fail to update the page)
+import { GameProvider } from '@/contexts/GameContext';
+import { GameScreen } from '@/components/game';
 
 const Index = () => {
   useSeoMeta({
-    title: 'Welcome to Your Blank App',
-    description: 'A modern Nostr client application built with React, TailwindCSS, and Nostrify.',
+    title: 'Blobbi Bloom - A Relaxing Match-3 Puzzle Game',
+    description: 'Match colorful Blobbis in this calming puzzle game. Complete levels, earn stars, and compete on leaderboards with Nostr integration.',
   });
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-gray-100">
-          Welcome to Your Blank App
-        </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400">
-          Start building your amazing project here!
-        </p>
-      </div>
-    </div>
+    <GameProvider>
+      <GameScreen />
+    </GameProvider>
   );
 };
 

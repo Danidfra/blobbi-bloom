@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF8F0"/>
+      <stop offset="50%" style="stop-color:#FFE4E1"/>
+      <stop offset="100%" style="stop-color:#E8F4F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  
+  <!-- Title -->
+  <text x="600" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="72" font-weight="bold" fill="#FF8FAB">
+    Blobbi Bloom
+  </text>
+  <text x="600" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#666">
+    A Relaxing Match-3 Puzzle Game
+  </text>
+  
+  <!-- Blobbi characters row -->
+  <!-- Pink Blobbi -->
+  <g transform="translate(200, 300)">
+    <ellipse cx="0" cy="0" rx="70" ry="65" fill="#FF8FAB"/>
+    <ellipse cx="-20" cy="-20" rx="15" ry="10" fill="rgba(255,255,255,0.4)" transform="rotate(-20)"/>
+    <ellipse cx="-15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <ellipse cx="15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <circle cx="-18" cy="-10" r="4" fill="white"/>
+    <circle cx="12" cy="-10" r="4" fill="white"/>
+    <path d="M -12 20 Q 0 35 12 20" stroke="#2D3748" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  
+  <!-- Blue Blobbi -->
+  <g transform="translate(400, 300)">
+    <ellipse cx="0" cy="0" rx="70" ry="65" fill="#7EC8E3"/>
+    <ellipse cx="-20" cy="-20" rx="15" ry="10" fill="rgba(255,255,255,0.4)" transform="rotate(-20)"/>
+    <ellipse cx="-15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <ellipse cx="15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <circle cx="-18" cy="-10" r="4" fill="white"/>
+    <circle cx="12" cy="-10" r="4" fill="white"/>
+    <path d="M -12 20 Q 0 35 12 20" stroke="#2D3748" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  
+  <!-- Green Blobbi -->
+  <g transform="translate(600, 300)">
+    <ellipse cx="0" cy="0" rx="70" ry="65" fill="#98D8AA"/>
+    <ellipse cx="-20" cy="-20" rx="15" ry="10" fill="rgba(255,255,255,0.4)" transform="rotate(-20)"/>
+    <ellipse cx="-15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <ellipse cx="15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <circle cx="-18" cy="-10" r="4" fill="white"/>
+    <circle cx="12" cy="-10" r="4" fill="white"/>
+    <path d="M -12 20 Q 0 35 12 20" stroke="#2D3748" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  
+  <!-- Yellow Blobbi -->
+  <g transform="translate(800, 300)">
+    <ellipse cx="0" cy="0" rx="70" ry="65" fill="#FFE17B"/>
+    <ellipse cx="-20" cy="-20" rx="15" ry="10" fill="rgba(255,255,255,0.4)" transform="rotate(-20)"/>
+    <ellipse cx="-15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <ellipse cx="15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <circle cx="-18" cy="-10" r="4" fill="white"/>
+    <circle cx="12" cy="-10" r="4" fill="white"/>
+    <path d="M -12 20 Q 0 35 12 20" stroke="#2D3748" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  
+  <!-- Purple Blobbi -->
+  <g transform="translate(1000, 300)">
+    <ellipse cx="0" cy="0" rx="70" ry="65" fill="#C4A7E7"/>
+    <ellipse cx="-20" cy="-20" rx="15" ry="10" fill="rgba(255,255,255,0.4)" transform="rotate(-20)"/>
+    <ellipse cx="-15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <ellipse cx="15" cy="-5" rx="10" ry="12" fill="#2D3748"/>
+    <circle cx="-18" cy="-10" r="4" fill="white"/>
+    <circle cx="12" cy="-10" r="4" fill="white"/>
+    <path d="M -12 20 Q 0 35 12 20" stroke="#2D3748" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  
+  <!-- Tagline -->
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#888">
+    Match colorful Blobbis • Earn Stars • Compete on Leaderboards
+  </text>
+  
+  <!-- Nostr badge -->
+  <rect x="500" y="520" width="200" height="40" rx="20" fill="#FF8FAB" opacity="0.2"/>
+  <text x="600" y="548" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#FF8FAB">
+    Powered by Nostr
+  </text>
+  
+  <!-- Sparkles -->
+  <circle cx="150" cy="100" r="8" fill="#FFE17B" opacity="0.8"/>
+  <circle cx="1050" cy="150" r="10" fill="#C4A7E7" opacity="0.7"/>
+  <circle cx="100" cy="500" r="6" fill="#7EC8E3" opacity="0.6"/>
+  <circle cx="1100" cy="450" r="7" fill="#98D8AA" opacity="0.7"/>
+</svg>
