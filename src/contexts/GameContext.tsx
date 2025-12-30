@@ -28,6 +28,8 @@ type GameAction =
   | { type: 'SELECT_TILE'; position: Position }
   | { type: 'DESELECT_TILE' }
   | { type: 'EXECUTE_SWAP'; from: Position; to: Position }
+  | { type: 'EXECUTE_INVALID_SWAP'; from: Position; to: Position }
+  | { type: 'SWAP_BACK_INVALID'; from: Position; to: Position }
   | { type: 'PROCESS_CASCADE_COMPLETE'; board: GameState['board']; goals: GameState['goals']; score: number }
   | { type: 'SET_ANIMATING'; isAnimating: boolean }
   | { type: 'LEVEL_COMPLETE' }
@@ -42,6 +44,7 @@ interface GameContextState {
   progress: PlayerProgress;
   theme: Theme;
   rng: SeededRandom | null;
+  invalidSwapAnimation: { from: Position; to: Position } | null;
 }
 
 export interface GameContextValue extends GameContextState {
@@ -153,6 +156,41 @@ function gameReducer(state: GameContextState, action: GameAction): GameContextSt
       };
     }
 
+    case 'EXECUTE_INVALID_SWAP': {
+      if (!state.gameState || !state.currentLevel) return state;
+
+      // Temporarily swap tiles for animation
+      const newBoard = swapTiles(state.gameState.board, action.from, action.to);
+
+      return {
+        ...state,
+        gameState: {
+          ...state.gameState,
+          board: newBoard,
+          selectedTile: null,
+          isAnimating: true,
+        },
+        invalidSwapAnimation: { from: action.from, to: action.to },
+      };
+    }
+
+    case 'SWAP_BACK_INVALID': {
+      if (!state.gameState || !state.currentLevel) return state;
+
+      // Swap back to original positions
+      const originalBoard = swapTiles(state.gameState.board, action.from, action.to);
+
+      return {
+        ...state,
+        gameState: {
+          ...state.gameState,
+          board: originalBoard,
+          isAnimating: false,
+        },
+        invalidSwapAnimation: null,
+      };
+    }
+
     case 'PROCESS_CASCADE_COMPLETE': {
       if (!state.gameState) return state;
 
@@ -177,6 +215,7 @@ function gameReducer(state: GameContextState, action: GameAction): GameContextSt
           ...state.gameState,
           isAnimating: action.isAnimating,
         },
+        invalidSwapAnimation: action.isAnimating ? state.invalidSwapAnimation : null,
       };
     }
 
@@ -250,6 +289,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     progress: initialProgress,
     theme: initialTheme,
     rng: null,
+    invalidSwapAnimation: null,
   });
 
   // Load progress on mount
@@ -332,6 +372,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
       // Check if valid swap
       if (isValidSwap(board, selectedTile, position)) {
         dispatch({ type: 'EXECUTE_SWAP', from: selectedTile, to: position });
+        return;
+      } else {
+        // Invalid swap - animate the swap then bounce back
+        dispatch({ type: 'EXECUTE_INVALID_SWAP', from: selectedTile, to: position });
+
+        // After a delay, swap back to original positions
+        setTimeout(() => {
+          dispatch({ type: 'SWAP_BACK_INVALID', from: position, to: selectedTile });
+        }, 400);
+
         return;
       }
     }

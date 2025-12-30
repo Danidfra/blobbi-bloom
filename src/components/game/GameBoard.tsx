@@ -10,7 +10,7 @@ interface GameBoardProps {
 }
 
 export function GameBoard({ className }: GameBoardProps) {
-  const { gameState, currentLevel, theme, selectTile, canSelectTile } = useGame();
+  const { gameState, currentLevel, theme, selectTile, canSelectTile, invalidSwapAnimation } = useGame();
 
   // Calculate tile size based on viewport
   const tileSize = useMemo(() => {
@@ -36,7 +36,7 @@ export function GameBoard({ className }: GameBoardProps) {
   const boardWidth = tileSize * BOARD_SIZE + 4 * (BOARD_SIZE - 1);
 
   return (
-    <div 
+    <div
       className={cn(
         'relative p-3 rounded-3xl',
         className
@@ -47,7 +47,7 @@ export function GameBoard({ className }: GameBoardProps) {
         boxShadow: '0 8px 32px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.5)',
       }}
     >
-      <div 
+      <div
         className="grid gap-1 relative"
         style={{
           gridTemplateColumns: `repeat(${BOARD_SIZE}, ${tileSize}px)`,
@@ -60,7 +60,7 @@ export function GameBoard({ className }: GameBoardProps) {
             row.map((tile, colIndex) => {
               // Check if this cell is active (not a hole)
               const isActiveCell = currentLevel.boardMask[rowIndex][colIndex];
-              
+
               if (!isActiveCell) {
                 // Render empty space for holes
                 return (
@@ -91,10 +91,16 @@ export function GameBoard({ className }: GameBoardProps) {
 
               const isSelected = selectedTile?.row === rowIndex && selectedTile?.col === colIndex;
 
+              // Check if this tile is part of an invalid swap animation
+              const isInvalidSwapFrom = invalidSwapAnimation?.from.row === rowIndex && invalidSwapAnimation?.from.col === colIndex;
+              const isInvalidSwapTo = invalidSwapAnimation?.to.row === rowIndex && invalidSwapAnimation?.to.col === colIndex;
+              const isInvalidSwap = !!(invalidSwapAnimation && (isInvalidSwapFrom || isInvalidSwapTo));
+
               return (
                 <motion.div
                   key={tile.id}
                   layout
+                  layoutId={tile.id}
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0, opacity: 0 }}
@@ -102,6 +108,12 @@ export function GameBoard({ className }: GameBoardProps) {
                     type: 'spring',
                     stiffness: 500,
                     damping: 30,
+                    // Use different transition for invalid swap animation
+                    ...(isInvalidSwap && {
+                      type: 'tween',
+                      duration: 0.4,
+                      ease: 'easeInOut'
+                    })
                   }}
                 >
                   <Tile
@@ -110,6 +122,7 @@ export function GameBoard({ className }: GameBoardProps) {
                     isSelected={isSelected}
                     onClick={() => handleTileClick(rowIndex, colIndex)}
                     size={tileSize}
+                    isInvalidSwap={isInvalidSwap}
                   />
                 </motion.div>
               );
@@ -120,7 +133,7 @@ export function GameBoard({ className }: GameBoardProps) {
 
       {/* Animating overlay */}
       {isAnimating && (
-        <div 
+        <div
           className="absolute inset-0 rounded-3xl pointer-events-none"
           style={{ background: 'rgba(255,255,255,0.1)' }}
         />

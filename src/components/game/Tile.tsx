@@ -10,6 +10,7 @@ interface TileProps {
   isSelected: boolean;
   onClick: () => void;
   size: number;
+  isInvalidSwap?: boolean;
 }
 
 // Blobbi face SVG patterns
@@ -61,39 +62,48 @@ const BlossomFace = memo(function BlossomFace({ color }: { color: string }) {
   );
 });
 
-export const Tile = memo(function Tile({ tile, theme, isSelected, onClick, size }: TileProps) {
+export const Tile = memo(function Tile({ tile, theme, isSelected, onClick, size, isInvalidSwap }: TileProps) {
   const color = getTileColor(theme, tile.color);
-  
+
   return (
     <motion.button
       className={cn(
         'relative rounded-2xl cursor-pointer transition-all duration-150',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         'active:scale-95',
-        isSelected && 'ring-4 ring-white ring-opacity-80 scale-105 z-10'
+        isSelected && 'ring-4 ring-white ring-opacity-80 scale-105 z-10',
+        isInvalidSwap && 'animate-pulse'
       )}
       style={{
         width: size,
         height: size,
         backgroundColor: color,
-        boxShadow: isSelected 
+        boxShadow: isSelected
           ? `0 0 20px ${color}, 0 4px 12px rgba(0,0,0,0.2)`
+          : isInvalidSwap
+          ? `0 0 15px rgba(239, 68, 68, 0.5), 0 4px 12px rgba(0,0,0,0.2)`
           : `0 4px 8px rgba(0,0,0,0.1), inset 0 -4px 0 rgba(0,0,0,0.1)`,
       }}
       onClick={onClick}
       initial={tile.isNew ? { scale: 0, opacity: 0 } : false}
-      animate={{ 
-        scale: isSelected ? 1.05 : 1, 
+      animate={{
+        scale: isSelected ? 1.05 : (isInvalidSwap ? 0.95 : 1),
         opacity: 1,
         y: tile.isFalling ? 0 : 0,
+        ...(isInvalidSwap && {
+          rotate: [0, -5, 5, -5, 5, 0],
+        })
       }}
       transition={{
         type: 'spring',
         stiffness: 400,
         damping: 25,
+        ...(isInvalidSwap && {
+          rotate: { duration: 0.4, ease: 'easeInOut' }
+        })
       }}
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.95 }}
+      whileHover={{ scale: isInvalidSwap ? 1 : 1.08 }}
+      whileTap={{ scale: isInvalidSwap ? 0.9 : 0.95 }}
     >
       <BlossomFace color={color} />
     </motion.button>

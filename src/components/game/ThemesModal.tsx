@@ -31,7 +31,7 @@ export function ThemesModal({ isOpen, onClose }: ThemesModalProps) {
           <DialogTitle className="text-2xl font-bold text-center">Themes</DialogTitle>
         </DialogHeader>
 
-        <div className="p-6 pt-4 space-y-4 overflow-y-auto">
+        <div className="p-6 pt-4 space-y-4 overflow-y-auto max-h-[60vh]">
           {themes.map((theme, index) => {
             const isSelected = theme.id === currentTheme.id;
 
