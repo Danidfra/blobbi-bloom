@@ -111,7 +111,16 @@ export function areAdjacent(pos1: Position, pos2: Position): boolean {
   return (rowDiff === 1 && colDiff === 0) || (rowDiff === 0 && colDiff === 1);
 }
 
-// Swap two tiles on the board
+// Create a copy of a tile with updated position (pure function)
+function copyTileWithNewPosition(tile: Tile, row: number, col: number): Tile {
+  return {
+    ...tile,
+    row,
+    col,
+  };
+}
+
+// Swap two tiles on the board (mutates tile objects for real game state changes)
 export function swapTiles(
   board: (Tile | null)[][],
   pos1: Position,
@@ -133,6 +142,33 @@ export function swapTiles(
 
   newBoard[pos1.row][pos1.col] = tile2;
   newBoard[pos2.row][pos2.col] = tile1;
+
+  return newBoard;
+}
+
+// Pure swap function for testing validity (does not mutate any tile objects)
+function swapTilesForTest(
+  board: (Tile | null)[][],
+  pos1: Position,
+  pos2: Position
+): (Tile | null)[][] {
+  const newBoard = board.map(row => [...row]);
+
+  const tile1 = newBoard[pos1.row][pos1.col];
+  const tile2 = newBoard[pos2.row][pos2.col];
+
+  // Create new tile objects with updated positions (no mutation)
+  if (tile1) {
+    newBoard[pos1.row][pos1.col] = copyTileWithNewPosition(tile1, pos2.row, pos2.col);
+  } else {
+    newBoard[pos1.row][pos1.col] = null;
+  }
+
+  if (tile2) {
+    newBoard[pos2.row][pos2.col] = copyTileWithNewPosition(tile2, pos1.row, pos1.col);
+  } else {
+    newBoard[pos2.row][pos2.col] = null;
+  }
 
   return newBoard;
 }
@@ -204,20 +240,24 @@ export function findMatches(board: (Tile | null)[][]): Match[] {
   return matches;
 }
 
-// Check if a swap would result in a match
+// Check if a swap would result in a match (pure function - no side effects)
 export function isValidSwap(
   board: (Tile | null)[][],
   pos1: Position,
   pos2: Position
 ): boolean {
+  // Check bounds first
+  if (pos1.row < 0 || pos1.row >= BOARD_SIZE || pos1.col < 0 || pos1.col >= BOARD_SIZE) return false;
+  if (pos2.row < 0 || pos2.row >= BOARD_SIZE || pos2.col < 0 || pos2.col >= BOARD_SIZE) return false;
+
   const tile1 = board[pos1.row][pos1.col];
   const tile2 = board[pos2.row][pos2.col];
 
   if (!tile1 || !tile2) return false;
   if (!areAdjacent(pos1, pos2)) return false;
 
-  // Temporarily swap and check for matches
-  const testBoard = swapTiles(board, pos1, pos2);
+  // Use pure swap function for testing - does not mutate any tile objects
+  const testBoard = swapTilesForTest(board, pos1, pos2);
   const matches = findMatches(testBoard);
 
   return matches.length > 0;
