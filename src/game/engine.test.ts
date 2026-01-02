@@ -80,6 +80,7 @@ describe('match-3 engine', () => {
       // Swapping with null positions should be invalid
       expect(isValidSwap(board, { row: -1, col: 0 }, { row: 0, col: 0 })).toBe(false);
     });
+
   });
 
   describe('swapTiles', () => {
@@ -104,6 +105,7 @@ describe('match-3 engine', () => {
       expect(newBoard[0][0]).toBe(tile2);
       expect(newBoard[1][1]).toBe(tile1);
     });
+
   });
 
   describe('integration with real level', () => {

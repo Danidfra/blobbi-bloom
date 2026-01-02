@@ -159,7 +159,7 @@ function gameReducer(state: GameContextState, action: GameAction): GameContextSt
     case 'EXECUTE_INVALID_SWAP': {
       if (!state.gameState || !state.currentLevel) return state;
 
-      // Temporarily swap tiles for animation
+      // Temporarily swap tiles for animation - DO NOT decrement moves
       const newBoard = swapTiles(state.gameState.board, action.from, action.to);
 
       return {
@@ -169,6 +169,7 @@ function gameReducer(state: GameContextState, action: GameAction): GameContextSt
           board: newBoard,
           selectedTile: null,
           isAnimating: true,
+          // Note: movesRemaining is NOT decremented for invalid swaps
         },
         invalidSwapAnimation: { from: action.from, to: action.to },
       };
@@ -186,6 +187,7 @@ function gameReducer(state: GameContextState, action: GameAction): GameContextSt
           ...state.gameState,
           board: originalBoard,
           isAnimating: false,
+          // Note: movesRemaining, score, goals remain unchanged for invalid swaps
         },
         invalidSwapAnimation: null,
       };
@@ -215,7 +217,8 @@ function gameReducer(state: GameContextState, action: GameAction): GameContextSt
           ...state.gameState,
           isAnimating: action.isAnimating,
         },
-        invalidSwapAnimation: action.isAnimating ? state.invalidSwapAnimation : null,
+        // Only clear invalidSwapAnimation when ending animation and it exists
+        invalidSwapAnimation: !action.isAnimating && state.invalidSwapAnimation ? null : state.invalidSwapAnimation,
       };
     }
 
@@ -300,9 +303,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   // Process cascade after swap
   useEffect(() => {
-    const { gameState, currentLevel, rng } = state;
+    const { gameState, currentLevel, rng, invalidSwapAnimation } = state;
 
     if (!gameState?.isAnimating || !currentLevel || !rng) return;
+
+    // Guard: Skip cascade processing during invalid swap animations
+    if (invalidSwapAnimation) return;
 
     const { board, goals, score, movesRemaining } = gameState;
     const matches = findMatches(board);
@@ -311,7 +317,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       // No matches after swap - check game state
       dispatch({ type: 'SET_ANIMATING', isAnimating: false });
 
-      // Check win/lose conditions
+      // Check win/lose conditions only for valid swaps
       if (areGoalsComplete(goals)) {
         const stars = calculateStars(score, currentLevel.starThresholds);
         submitScore({
@@ -327,6 +333,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         dispatch({ type: 'LOAD_PROGRESS', progress: newProgress });
         dispatch({ type: 'LEVEL_COMPLETE' });
       } else if (movesRemaining <= 0) {
+        // Only fail if no moves remaining AND goals are not complete
         dispatch({ type: 'LEVEL_FAILED' });
       } else if (!hasValidMoves(board)) {
         // No valid moves - shuffle board (simplified: just fail for now)
